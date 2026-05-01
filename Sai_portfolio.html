@@ -1,0 +1,667 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;1,9..144,300&display=swap"
+      rel="stylesheet"
+    />
+    <title>Sai Kiran Mullapati — Full Stack Developer</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      :root {
+        --bg: #0d0d0d;
+        --surface: #161616;
+        --border: #2a2a2a;
+        --text: #f0ede8;
+        --muted: #888;
+        --accent: #c8f06e;
+        --accent2: #6ecaf0;
+        --mono: "DM Mono", monospace;
+        --serif: "Fraunces", serif;
+      }
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: var(--mono);
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1.5rem 2rem;
+        border-bottom: 1px solid var(--border);
+        position: sticky;
+        top: 0;
+        background: rgba(13, 13, 13, 0.92);
+        -webkit-backdrop-filter: blur(8px);
+        backdrop-filter: blur(8px);
+        z-index: 100;
+      }
+      .nav-logo {
+        font-family: var(--serif);
+        font-size: 1.1rem;
+        font-style: italic;
+        color: var(--accent);
+      }
+      .nav-links {
+        display: flex;
+        gap: 2rem;
+        font-size: 0.72rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .nav-links a:hover {
+        color: var(--text);
+        transition: color 0.2s;
+      }
+      .hero {
+        padding: 5rem 2rem 4rem;
+        max-width: 900px;
+        margin: 0 auto;
+      }
+      .hero-tag {
+        font-size: 0.7rem;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 1.2rem;
+      }
+      .hero h1 {
+        font-family: var(--serif);
+        font-size: clamp(2.5rem, 6vw, 4.5rem);
+        font-weight: 300;
+        line-height: 1.1;
+        margin-bottom: 1.5rem;
+      }
+      .hero h1 em {
+        font-style: italic;
+        color: var(--accent);
+      }
+      .hero-desc {
+        font-size: 0.82rem;
+        color: var(--muted);
+        line-height: 1.9;
+        max-width: 540px;
+        margin-bottom: 2.5rem;
+      }
+      .hero-btns {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+      .btn {
+        padding: 0.65rem 1.4rem;
+        font-family: var(--mono);
+        font-size: 0.73rem;
+        letter-spacing: 0.08em;
+        cursor: pointer;
+        border-radius: 2px;
+        transition: all 0.2s;
+      }
+      .btn-primary {
+        background: var(--accent);
+        color: #0d0d0d;
+        border: 1px solid var(--accent);
+      }
+      .btn-primary:hover {
+        background: transparent;
+        color: var(--accent);
+      }
+      .btn-ghost {
+        background: transparent;
+        color: var(--muted);
+        border: 1px solid var(--border);
+      }
+      .btn-ghost:hover {
+        border-color: var(--muted);
+        color: var(--text);
+      }
+      .divider {
+        border: none;
+        border-top: 1px solid var(--border);
+        margin: 0 2rem;
+      }
+      section {
+        padding: 4rem 2rem;
+        max-width: 900px;
+        margin: 0 auto;
+      }
+      .sec-label {
+        font-size: 0.65rem;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 2rem;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
+      .sec-label::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: var(--border);
+      }
+      .skills-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+        gap: 1px;
+        background: var(--border);
+        border: 1px solid var(--border);
+      }
+      .skill-cell {
+        background: var(--bg);
+        padding: 1.1rem 1rem;
+        font-size: 0.75rem;
+        color: var(--muted);
+        transition: all 0.2s;
+        cursor: default;
+      }
+      .skill-cell:hover {
+        background: var(--surface);
+        color: var(--text);
+      }
+      .skill-cell .s-name {
+        color: var(--text);
+        font-weight: 500;
+        margin-bottom: 0.25rem;
+        font-size: 0.8rem;
+      }
+      .s-level {
+        display: flex;
+        gap: 3px;
+        margin-top: 0.5rem;
+      }
+      .dot {
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: var(--border);
+      }
+      .dot.on {
+        background: var(--accent);
+      }
+      .projects-list {
+        display: flex;
+        flex-direction: column;
+        gap: 1px;
+        background: var(--border);
+        border: 1px solid var(--border);
+      }
+      .project-row {
+        background: var(--bg);
+        padding: 1.5rem;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 1rem;
+        align-items: start;
+        transition: background 0.2s;
+      }
+      .project-row:hover {
+        background: var(--surface);
+      }
+      .proj-num {
+        font-size: 0.63rem;
+        color: var(--muted);
+        margin-bottom: 0.5rem;
+        letter-spacing: 0.1em;
+      }
+      .proj-title {
+        font-family: var(--serif);
+        font-size: 1.1rem;
+        font-weight: 300;
+        margin-bottom: 0.5rem;
+      }
+      .proj-desc {
+        font-size: 0.75rem;
+        color: var(--muted);
+        line-height: 1.75;
+      }
+      .proj-tags {
+        display: flex;
+        gap: 0.4rem;
+        flex-wrap: wrap;
+        margin-top: 0.8rem;
+      }
+      .tag {
+        font-size: 0.63rem;
+        padding: 0.2rem 0.5rem;
+        border: 1px solid var(--border);
+        color: var(--muted);
+        border-radius: 2px;
+      }
+      .tag.live {
+        border-color: rgba(200, 240, 110, 0.3);
+        color: var(--accent);
+      }
+      .proj-year {
+        font-size: 0.68rem;
+        color: var(--muted);
+        text-align: right;
+      }
+      .proj-arrow {
+        font-size: 1rem;
+        color: var(--muted);
+      }
+      .experience-list {
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+      }
+      .exp-item {
+        display: grid;
+        grid-template-columns: 130px 1fr;
+        gap: 2rem;
+        padding-bottom: 2rem;
+        border-bottom: 1px solid var(--border);
+      }
+      .exp-item:last-child {
+        border-bottom: none;
+      }
+      .exp-period {
+        font-size: 0.68rem;
+        color: var(--muted);
+        padding-top: 0.2rem;
+        line-height: 1.6;
+      }
+      .exp-role {
+        font-size: 0.88rem;
+        font-weight: 500;
+        color: var(--text);
+        margin-bottom: 0.2rem;
+      }
+      .exp-company {
+        font-size: 0.75rem;
+        color: var(--accent2);
+        margin-bottom: 0.6rem;
+      }
+      .exp-desc {
+        font-size: 0.75rem;
+        color: var(--muted);
+        line-height: 1.85;
+      }
+      .exp-desc li {
+        margin-bottom: 0.4rem;
+        list-style: none;
+        padding-left: 1rem;
+        position: relative;
+      }
+      .exp-desc li::before {
+        content: "—";
+        position: absolute;
+        left: 0;
+        color: var(--border);
+      }
+      .contact-block {
+        text-align: center;
+        padding: 4rem 2rem;
+        border-top: 1px solid var(--border);
+      }
+      .contact-block h2 {
+        font-family: var(--serif);
+        font-size: clamp(1.8rem, 5vw, 3rem);
+        font-weight: 300;
+        font-style: italic;
+        margin-bottom: 1rem;
+      }
+      .contact-block p {
+        font-size: 0.78rem;
+        color: var(--muted);
+        margin-bottom: 2rem;
+      }
+      .contact-links {
+        display: flex;
+        justify-content: center;
+        gap: 1.5rem;
+        flex-wrap: wrap;
+      }
+      .contact-link {
+        font-size: 0.72rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--muted);
+        border-bottom: 1px solid var(--border);
+        padding-bottom: 2px;
+        transition: all 0.2s;
+      }
+      .contact-link:hover {
+        color: var(--accent);
+        border-color: var(--accent);
+      }
+      footer {
+        padding: 1.5rem 2rem;
+        border-top: 1px solid var(--border);
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.68rem;
+        color: var(--muted);
+      }
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(14px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .hero > * {
+        animation: fadeUp 0.5s ease both;
+      }
+      .hero > *:nth-child(1) {
+        animation-delay: 0.05s;
+      }
+      .hero > *:nth-child(2) {
+        animation-delay: 0.15s;
+      }
+      .hero > *:nth-child(3) {
+        animation-delay: 0.25s;
+      }
+      .hero > *:nth-child(4) {
+        animation-delay: 0.35s;
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <div class="nav-logo">Sai Kiran</div>
+      <div class="nav-links">
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+
+    <div class="hero">
+      <div class="hero-tag">// open to opportunities · Hyderabad, India</div>
+      <h1>Sai Kiran<br /><em>Mullapati</em></h1>
+      <p class="hero-desc">
+        Entry-level full-stack developer building responsive UIs and integrating
+        RESTful APIs. CS graduate from CBIT (2025), currently interning at BSIT
+        Software Services. Passionate about clean code, real-world problem
+        solving, and growing in collaborative teams.
+      </p>
+      <div class="hero-btns">
+        <a class="btn btn-primary" href="mailto:mullapatisaikiran7@gmail.com"
+          >Get in touch ↗</a
+        >
+        <a
+          class="btn btn-ghost"
+          href="https://www.linkedin.com/in/sai-kiran-mullapati-5813a92a7"
+          target="_blank"
+          rel="noopener"
+          >LinkedIn</a
+        >
+      </div>
+    </div>
+
+    <hr class="divider" />
+
+    <section id="skills">
+      <div class="sec-label">Skills</div>
+      <div class="skills-grid">
+        <div class="skill-cell">
+          <div class="s-name">JavaScript</div>
+          <div>Language</div>
+          <div class="s-level">
+            <div class="dot on"></div>
+            <div class="dot on"></div>
+            <div class="dot on"></div>
+            <div class="dot on"></div>
+            <div class="dot"></div>
+          </div>
+        </div>
+
+        <div class="skill-cell">
+          <div class="s-name">SQL</div>
+          <div>Language</div>
+          <div class="s-level">
+            <div class="dot on"></div>
+            <div class="dot on"></div>
+            <div class="dot on"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+          </div>
+        </div>
+        <div class="skill-cell">
+          <div class="s-name">React.js</div>
+          <div>Front-End</div>
+          <div class="s-level">
+            <div class="dot on"></div>
+            <div class="dot on"></div>
+            <div class="dot on"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+          </div>
+        </div>
+        <div class="skill-cell">
+          <div class="s-name">HTML5 / CSS3</div>
+          <div>Front-End</div>
+          <div class="s-level">
+            <div class="dot on"></div>
+            <div class="dot on"></div>
+            <div class="dot on"></div>
+            <div class="dot on"></div>
+            <div class="dot on"></div>
+          </div>
+        </div>
+        <div class="skill-cell">
+          <div class="s-name">Node.js</div>
+          <div>Back-End</div>
+          <div class="s-level">
+            <div class="dot on"></div>
+            <div class="dot on"></div>
+            <div class="dot on"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+          </div>
+        </div>
+        <div class="skill-cell">
+          <div class="s-name">RESTful APIs</div>
+          <div>Back-End</div>
+          <div class="s-level">
+            <div class="dot on"></div>
+            <div class="dot on"></div>
+            <div class="dot on"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+          </div>
+        </div>
+        <div class="skill-cell">
+          <div class="s-name">PostgreSQL</div>
+          <div>Database</div>
+          <div class="s-level">
+            <div class="dot on"></div>
+            <div class="dot on"></div>
+            <div class="dot on"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+          </div>
+        </div>
+        <div class="skill-cell">
+          <div class="s-name">Git / GitHub</div>
+          <div>Tools</div>
+          <div class="s-level">
+            <div class="dot on"></div>
+            <div class="dot on"></div>
+            <div class="dot on"></div>
+            <div class="dot on"></div>
+            <div class="dot"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="sec-label">Projects</div>
+      <div class="projects-list">
+        <div class="project-row">
+          <div>
+            <div class="proj-num">01</div>
+            <div class="proj-title">BBC News Clone</div>
+            <div class="proj-desc">
+              Recreated the BBC News homepage with a fully responsive layout
+              compatible across multiple device sizes. Focused on pixel-accurate
+              structure, typography hierarchy, and fluid grid design using pure
+              HTML5 and CSS3.
+            </div>
+            <div class="proj-tags">
+              <span class="tag">HTML5</span>
+              <span class="tag">CSS3</span>
+              <span class="tag">Responsive Design</span>
+            </div>
+          </div>
+          <div>
+            <div class="proj-year">2024</div>
+            <div class="proj-arrow">→</div>
+          </div>
+        </div>
+
+        <div class="project-row">
+          <div>
+            <div class="proj-num">02</div>
+            <div class="proj-title">Travel Website</div>
+            <div class="proj-desc">
+              Multi-page static website featuring Home, Services, and Login
+              pages for a travel brand concept. Emphasis on clean layouts,
+              consistent navigation, and a polished user-facing design across
+              all pages.
+            </div>
+            <div class="proj-tags">
+              <span class="tag">HTML5</span>
+              <span class="tag">CSS3</span>
+              <span class="tag">Multi-page</span>
+              <span class="tag">UI Design</span>
+            </div>
+          </div>
+          <div>
+            <div class="proj-year">2024</div>
+            <div class="proj-arrow">→</div>
+          </div>
+        </div>
+
+        <div class="project-row">
+          <div>
+            <div class="proj-num">03</div>
+            <div class="proj-title">Masque Restaurant Website</div>
+            <div class="proj-desc">
+              Full multi-page website for Masque — a Mumbai fine-dining
+              restaurant. Built 6 pages: Home, Menu, About Us, Gallery, Blog,
+              and Contact Us. Focused on luxury aesthetic, image-rich layouts,
+              and clean semantic HTML.
+            </div>
+            <div class="proj-tags">
+              <span class="tag">HTML5</span>
+              <span class="tag">CSS3</span>
+              <span class="tag">Multi-page</span>
+              <span class="tag">Responsive</span>
+              <span class="tag live">Live Project</span>
+            </div>
+          </div>
+          <div>
+            <div class="proj-year">2025</div>
+            <div class="proj-arrow">→</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="sec-label">Experience</div>
+      <div class="experience-list">
+        <div class="exp-item">
+          <div class="exp-period">Feb 2026<br />— May 2026</div>
+          <div>
+            <div class="exp-role">Full Stack Developer Intern</div>
+            <div class="exp-company">
+              BSIT Software Services Pvt. Ltd. · Hyderabad
+            </div>
+            <ul class="exp-desc">
+              <li>
+                Developed responsive UIs with HTML, CSS, and JavaScript for live
+                client projects.
+              </li>
+              <li>
+                Collaborated with team on frontend tasks, applying modern web
+                development practices.
+              </li>
+              <li>
+                Actively building proficiency in JavaScript logic through a
+                structured internship learning path.
+              </li>
+              <li>
+                Contributed to daily assigned tasks and participated in team
+                technical discussions.
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="exp-item">
+          <div class="exp-period">2022 — 2025</div>
+          <div>
+            <div class="exp-role">B.Tech in Computer Science</div>
+            <div class="exp-company">
+              Chaitanya Bharathi Institute of Technology · JNTU Anantapur
+            </div>
+            <ul class="exp-desc">
+              <li>Graduated 2025 with a degree in Computer Science.</li>
+              <li>
+                Studied core CS fundamentals: data structures, algorithms,
+                databases, and web development.
+              </li>
+              <li>
+                Built hands-on projects in HTML/CSS, JavaScript throughout the
+                program.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="contact-block" id="contact">
+      <h2>Let's connect</h2>
+      <p>
+        Open to full-time roles, internship extensions, and junior developer
+        opportunities.
+      </p>
+      <div class="contact-links">
+        <a class="contact-link" href="mailto:mullapatisaikiran7@gmail.com"
+          >Email</a
+        >
+        <a
+          class="contact-link"
+          href="https://www.linkedin.com/in/sai-kiran-mullapati-5813a92a7"
+          target="_blank"
+          rel="noopener"
+          >LinkedIn</a
+        >
+        <a class="contact-link" href="https://github.com/saikiranmullapati7/"
+          >GitHub</a
+        >
+        <a class="contact-link" href="#">Resume</a>
+      </div>
+    </div>
+
+    <footer>
+      <span>© 2025 · Sai Kiran Mullapati</span>
+      <span>Hyderabad, India · +91 8919715509</span>
+    </footer>
+  </body>
+</html>
